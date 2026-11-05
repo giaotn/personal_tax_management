@@ -1,0 +1,13 @@
+from datetime import date
+from pydantic import BaseModel, EmailStr
+
+class TaxpayerCreate(BaseModel):
+    tax_code: str
+    full_name: str
+    date_of_birth: date
+    id_number: str
+    address: str | None = None
+    phone: str | None = None
+    email: EmailStr | None = None
+
+    
