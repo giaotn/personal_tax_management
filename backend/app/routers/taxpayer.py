@@ -69,3 +69,19 @@ def update_taxpayer(taxpayer_id: int, taxpayer_data: TaxpayerUpdate, db: Session
     db.refresh(taxpayer)
 
     return taxpayer
+
+@router.delete("/{taxpayer_id}")
+def delete_taxpayer(taxpayer_id: int, db: Session = Depends(get_db)):
+    taxpayer = db.query(Taxpayer).filter(Taxpayer.id == taxpayer_id).first()
+    if taxpayer is None:
+        raise HTTPException(
+            status_code = 404,
+            detail = "Taxpayer not found"
+        )
+    db.delete(taxpayer)
+    db.commit()
+
+    return {
+        "message": "Taxpayer deleted successfully"
+    }
+    
