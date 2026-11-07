@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models.taxpayer import Taxpayer
 from app.schemas.taxpayer import TaxpayerCreate
+from app.schemas.taxpayer import TaxpayerUpdate
 
 router = APIRouter(
     prefix="/taxpayers",
@@ -38,4 +39,33 @@ def get_taxpayer(taxpayer_id: int, db: Session = Depends(get_db)):
             status_code = 404,
             detail = "Taxpayer not found"
         )
+    return taxpayer
+
+@router.put("/{taxpayer_id}")
+def update_taxpayer(taxpayer_id: int, taxpayer_data: TaxpayerUpdate, db: Session = Depends(get_db)):
+    #Find taxpayer by id
+    taxpayer = db.query(Taxpayer).filter(Taxpayer.id == taxpayer_id).first()
+
+    #Check whether taxpayer exist
+    if taxpayer is None:
+        raise HTTPException(
+            status_code = 404,
+            detail = "Taxpayer not found"
+        )
+
+    #Update
+    taxpayer.tax_code = taxpayer_data.tax_code,
+    taxpayer.full_name = taxpayer_data.full_name,
+    taxpayer.date_of_birth = taxpayer_data.date_of_birth,
+    taxpayer.id_number = taxpayer_data.id_number,
+    taxpayer.address = taxpayer_data.address,
+    taxpayer.phone = taxpayer_data.phone,
+    taxpayer.email = taxpayer_data.email
+
+    #Save changes to database
+    db.commit()
+
+    #Refresh
+    db.refresh(taxpayer)
+
     return taxpayer
