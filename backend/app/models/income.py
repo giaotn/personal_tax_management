@@ -9,12 +9,12 @@ class Income(Base):
     taxpayer_id = Column(
         Integer,
         ForeignKey("taxpayer.id"),
-        nullable=False
+        nullable = False
     )
 
     income_type = Column(
         String(100),
-        nullable=False
+        nullable = False
     )
 
     amount = Column(
@@ -25,4 +25,9 @@ class Income(Base):
     income_date = Column(
         Date,
         nullable = False
+    )
+
+    description = Column(
+        Text,
+        nullable = True
     )
