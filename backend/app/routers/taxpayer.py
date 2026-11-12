@@ -3,8 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.taxpayer import Taxpayer
-from app.schemas.taxpayer import TaxpayerCreate
-from app.schemas.taxpayer import TaxpayerUpdate
+from app.schemas.taxpayer import TaxpayerCreate, TaxpayerUpdate
 
 router = APIRouter(
     prefix="/taxpayers",
