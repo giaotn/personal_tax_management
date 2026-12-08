@@ -79,3 +79,4 @@ def delete_income(income_id: int, db: Session = Depends(get_db)):
     return {
         "message": "Income deleted successfully"
     }
+
