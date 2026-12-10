@@ -18,3 +18,9 @@ class TaxPaymentResponse(BaseModel):
     transaction_code: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
+
+class TaxPaymentSummary(BaseModel):
+    tax_declaration_id: int
+    tax_amount: Decimal
+    total_paid: Decimal
+    remaining_tax: Decimal
