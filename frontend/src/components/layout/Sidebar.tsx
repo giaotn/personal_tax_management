@@ -1,6 +1,3 @@
-
-import { useState } from "react";
-
 import {
     LayoutDashboard,
     Users,
@@ -16,34 +13,29 @@ import {
 } from "lucide-react";
 
 import type { LucideIcon } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
-// Định nghĩa kiểu dữ liệu cho mỗi menu item
 interface MenuItem {
     label: string;
+    path: string;
     icon: LucideIcon;
 }
 
-// Danh sách các mục điều hướng
 const menuItems: MenuItem[] = [
-    { label: "Dashboard", icon: LayoutDashboard },
-    { label: "Taxpayers", icon: Users },
-    { label: "Income", icon: Wallet },
-    { label: "Dependents", icon: UserRound },
-    { label: "Tax Declarations", icon: FileText },
-    { label: "Deductions", icon: Receipt },
-    { label: "Tax Payments", icon: CreditCard },
-    { label: "Tax Brackets", icon: Layers },
+    { label: "Dashboard", path: "/", icon: LayoutDashboard },
+    { label: "Taxpayers", path: "/taxpayers", icon: Users },
+    { label: "Income", path: "/income", icon: Wallet },
+    { label: "Dependents", path: "/dependents", icon: UserRound },
+    { label: "Tax Declarations", path: "/tax-declarations", icon: FileText },
+    { label: "Deductions", path: "/deductions", icon: Receipt },
+    { label: "Tax Payments", path: "/tax-payments", icon: CreditCard },
+    { label: "Tax Brackets", path: "/tax-brackets", icon: Layers },
 ];
 
 function Sidebar() {
-
-    // Lưu mục menu đang được chọn
-    const [activeItem, setActiveItem] = useState("Dashboard");
-
     return (
         <aside className="flex h-screen w-64 flex-col bg-slate-950 text-slate-300">
-
-            {/* Logo và tên ứng dụng */}
+            {/* Logo */}
             <div className="flex h-20 items-center gap-3 border-b border-slate-800 px-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
                     <Calculator size={22} />
@@ -53,50 +45,42 @@ function Sidebar() {
                     <h1 className="text-lg font-bold text-white">
                         TaxManager
                     </h1>
-
                     <p className="text-xs text-slate-400">
                         Personal Tax System
                     </p>
                 </div>
             </div>
 
-            {/* Danh sách menu */}
+            {/* Navigation */}
             <nav className="flex-1 space-y-1 overflow-y-auto px-4 py-6">
-
                 <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Main Menu
                 </p>
 
                 {menuItems.map((item) => {
-
-                    // Lấy component icon tương ứng
                     const Icon = item.icon;
 
-                    // Kiểm tra menu có đang được chọn không
-                    const isActive = activeItem === item.label;
-
                     return (
-                        <button
-                            key={item.label}
-                            type="button"
-                            onClick={() => setActiveItem(item.label)}
-                            className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
-                                isActive
-                                    ? "bg-blue-600 text-white"
-                                    : "text-slate-400 hover:bg-slate-800 hover:text-white"
-                            }`}
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            className={({ isActive }) =>
+                                `flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
+                                    isActive
+                                        ? "bg-blue-600 text-white"
+                                        : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                                }`
+                            }
                         >
                             <Icon size={19} />
-
                             <span>{item.label}</span>
-                        </button>
+                        </NavLink>
                     );
                 })}
             </nav>
 
-            {/* Phần cài đặt và tài khoản */}
+            {/* Bottom section */}
             <div className="border-t border-slate-800 p-4">
-
                 <button
                     type="button"
                     className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-400 hover:bg-slate-800 hover:text-white"
@@ -114,7 +98,6 @@ function Sidebar() {
                         <p className="truncate text-sm font-medium text-white">
                             Tax Admin
                         </p>
-
                         <p className="text-xs text-slate-400">
                             Administrator
                         </p>
@@ -123,7 +106,6 @@ function Sidebar() {
                     <ChevronDown size={16} />
                 </div>
             </div>
-
         </aside>
     );
 }
